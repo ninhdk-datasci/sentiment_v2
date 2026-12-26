@@ -45,7 +45,7 @@ def parse_args(argv=None) -> argparse.Namespace:
     # Mô hình / tối ưu
     p.add_argument("--model_name", default="vinai/phobert-base-v2")
     p.add_argument("--max_len", type=int, default=128)
-    p.add_argument("--epochs", type=int, default=4)
+    p.add_argument("--epochs", type=int, default=10)
     p.add_argument("--batch_size", type=int, default=32)
     p.add_argument("--grad_accum", type=int, default=1, help="Number of micro-batches accumulated before one model update")
     p.add_argument("--eval_batch_size", type=int, default=128)
