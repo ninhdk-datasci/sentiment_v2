@@ -10,7 +10,7 @@ from torch.utils.data import DataLoader
 from dataclasses import dataclass
 from sentiment_analytics.config import NUM_LABELS
 import pickle
-
+import re 
 
 class TextDataset(Dataset): 
     def __init__(self, input_ids, labels): 
@@ -73,6 +73,12 @@ def encode(tokenizer, texts, max_len: int, model_name:str, cache_dir: str) -> li
         with open(path, "wb") as f: 
             pickle.dump(ids, f) 
     return ids 
+def normalize_keep_emoji_punct(text: str) -> str:
+    text = str(text).strip()
+    # Tách khoảng trắng quanh dấu câu phổ biến để tokenizer không gộp vào từ
+    text = re.sub(r"([!?.…,;:])", r" \1 ", text)
+    return re.sub(r"\s+", " ", text).strip()
+
 def build_data(args, tokenizer) -> DataBundle: 
     tc, lc = args.text_col, args.label_col
     tr_all = pd.read_csv(args.train_csv)[[tc, lc]].dropna()
@@ -88,7 +94,13 @@ def build_data(args, tokenizer) -> DataBundle:
     if args.max_test_samples > 0:
         te_df = te_df.sample(n=min(args.max_test_samples, len(te_df)), random_state=args.seed)
 
-    tr_df, va_df = train_test_split(tr_all, test_size=args.val_size, random_state=args.seed, stratify=tr_all[lc])
+    if args.val_csv: 
+        tr_df = tr_all 
+        va_df = pd.read_csv(args.val_csv)[[tc, lc]].dropna()
+    else: 
+        tr_df, va_df = train_test_split(tr_all, test_size=args.val_size, random_state=args.seed, stratify=tr_all[lc])
+    for d in (tr_df, va_df, te_df): 
+        d[tc] = d[tc].apply(normalize_keep_emoji_punct) 
     tr_df, va_df, te_df = (d.reset_index(drop=True) for d in (tr_df, va_df, te_df))
     print(f"train={len(tr_df)} val={len(va_df)} test={len(te_df)} (removed {n_dup_removed} duplicated rows)") 
 

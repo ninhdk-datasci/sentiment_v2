@@ -32,6 +32,7 @@ def parse_args(argv=None) -> argparse.Namespace:
 
     p.add_argument("--train_csv", default="train.csv")
     p.add_argument("--test_csv", default="test.csv")
+    p.add_argument("--val_csv", default=None)
     p.add_argument("--text_col", default="review")
     p.add_argument("--label_col", default="target")
     p.add_argument("--val_size", type=float, default=0.1, help="Proportion of the training data to split into the validation set.")
