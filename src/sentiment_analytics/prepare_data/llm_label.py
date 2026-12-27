@@ -10,7 +10,7 @@ from tqdm import tqdm
 from sentiment_analytics.prepare_data.labeling_common import LABEL2ID, append_jsonl, build_batch_prompt, load_jsonl 
 from sentiment_analytics.config import parse_args 
 from dotenv import load_dotenv 
-
+import time 
 load_dotenv() 
 
 def classify_batch(client: OpenAI, model: str, batch: list[dict[str, str]]) -> list[dict]: 
@@ -46,6 +46,7 @@ def classify_batch(client: OpenAI, model: str, batch: list[dict[str, str]]) -> l
             "confidence": r.get("confidence"), 
             "reason": r.get("reason", "")
         })
+    time.sleep(4.2) 
     return out  
 
 def main(): 
@@ -88,7 +89,7 @@ def main():
                 ex.shutdown(wait=False, cancel_futures=True) 
                 raise SystemExit(f"Dung khan cap do loi API / Model: {e}") 
             except Exception as e: 
-                print(f"[WARN] Batch loi: {e}") 
+                tqdm.write(f"[WARN] Batch loi: {e}") 
 
 if __name__ == "__main__": 
     main() 
