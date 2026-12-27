@@ -7,8 +7,8 @@ from pathlib import Path
 import pandas as pd 
 from openai import AuthenticationError, NotFoundError, OpenAI 
 from tqdm import tqdm 
-from .labeling_common import LABEL2ID, append_jsonl, build_batch_prompt, load_jsonl 
-from ..config import parse_args 
+from sentiment_analytics.prepare_data.labeling_common import LABEL2ID, append_jsonl, build_batch_prompt, load_jsonl 
+from sentiment_analytics.config import parse_args 
 from dotenv import load_dotenv 
 
 load_dotenv() 
