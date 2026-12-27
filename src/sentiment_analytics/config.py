@@ -73,6 +73,14 @@ def parse_args(argv=None) -> argparse.Namespace:
     p.add_argument("--mlflow_uri", default=os.environ.get("MLFLOW_TRACKING_URI", "sqlite:///mlflow.db"))
     p.add_argument("--experiment", default="tiki-sentiment")
     p.add_argument("--run_name", default=None)
+
+    # LLM assign labels 
+    p.add_argument("--input_csv", required=True) 
+    p.add_argument("--output_jsonl", default="data/llm_labels.jsonl") 
+    p.add_argument("--id_col", default=None) 
+    p.add_argument("--model", default="gemini-3.5-flash-lite")
+    p.add_argument("--base_url", default=os.environ.get("https://generativelanguage.googleapis.com/v1beta/openai/"))  
+    
     return p.parse_args(argv)
 
 

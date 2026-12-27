@@ -11,3 +11,4 @@ mlruns/
 runs/
 # Virtual environments
 .venv
+.env
